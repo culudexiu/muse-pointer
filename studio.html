@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Muse Pointer 2 · 指尖秘书</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #fcf9f6;
+        color: #492d37;
+        font:
+          15px/1.6 -apple-system,
+          "PingFang SC",
+          sans-serif;
+      }
+      main {
+        max-width: min(1360px, max(760px, calc(177.77vh - 436px)));
+        width: 94vw;
+        margin: auto;
+      }
+      header,
+      footer,
+      nav,
+      label,
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header,
+      footer {
+        justify-content: space-between;
+        padding: 17px 0;
+      }
+      b {
+        font:
+          italic bold 28px Georgia,
+          serif;
+        letter-spacing: -1.1px;
+      }
+      a,
+      button {
+        font: inherit;
+        cursor: pointer;
+        color: inherit;
+        text-decoration: none;
+        border: 1px solid #d9cfc8;
+        background: #fffdfa;
+        border-radius: 30px;
+        padding: 8px 17px;
+      }
+      a:hover,
+      button:hover {
+        background: #f2e4de;
+      }
+      #tour {
+        background: #512635;
+        color: white;
+      }
+      section {
+        position: relative;
+        overflow: hidden;
+        border-radius: 18px;
+      }
+      canvas {
+        width: 100%;
+        height: auto;
+        display: block;
+        touch-action: none;
+        cursor: none;
+      }
+      canvas.silent {
+        cursor: auto;
+      }
+      #loading {
+        position: absolute;
+        top: 45%;
+        text-align: center;
+        width: 100%;
+      }
+      footer {
+        gap: 10px;
+      }
+      input {
+        accent-color: #942344;
+        width: 130px;
+      }
+      .actions {
+        gap: 6px;
+      }
+      .actions button {
+        padding: 6px 16px;
+      }
+      .note {
+        font-size: 13px;
+        margin: 0;
+        color: #785f61;
+        padding: 12px 0;
+        border-top: 1px solid #eaded7;
+      }
+
+      header,
+      footer {
+        padding: 12px 0;
+      }
+      nav {
+        gap: 6px;
+      }
+      nav button,
+      nav a {
+        padding: 6px 12px;
+        font-size: 14px;
+      }
+      .fits {
+        display: inline-flex;
+        border-radius: 24px;
+        padding: 3px;
+        background: #f1e7e0;
+      }
+      .fits button {
+        border: 0;
+        background: none;
+      }
+      button[aria-pressed="true"] {
+        background: #512635;
+        color: white;
+      }
+      .options {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 14px;
+        padding: 8px 0;
+        border-top: 1px solid #ebdfdb;
+      }
+      .options button,
+      select {
+        background: #fffcf9;
+        border: 1px solid #d9cfc8;
+        color: inherit;
+        font: inherit;
+        padding: 4px 10px;
+        border-radius: 18px;
+      }
+      .options button:hover {
+        background: #ebdfdb;
+      }
+      select {
+        cursor: pointer;
+      }
+      label {
+        gap: 6px;
+      }
+      input {
+        width: 98px;
+        cursor: pointer;
+      }
+      #level {
+        min-width: 37px;
+      }
+      #live {
+        font-size: 13px;
+        color: #9b2149;
+      }
+      .actions {
+        gap: 4px;
+      }
+      .actions button {
+        padding: 5px 10px;
+        font-size: 14px;
+      }
+      footer {
+        justify-content: center;
+      }
+      .options {
+        justify-content: center;
+      }
+      @media (max-width: 690px) {
+        header,
+        footer {
+          justify-content: center;
+        }
+        nav {
+          gap: 4px;
+        }
+        button,
+        a,
+        .actions button {
+          font-size: 13px;
+          padding: 7px 11px;
+        }
+        .note {
+          text-align: center;
+        }
+        main {
+          width: 96vw;
+        }
+        .actions {
+          justify-content: center;
+        }
+        canvas {
+          border-radius: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <b>Muse Pointer</b>
+        <nav>
+          <div class="fits">
+            <button data-fit="office" title="Y 切换服装">职业装</button
+            ><button data-fit="sport" title="Y 切换服装">瑜伽裤</button>
+          </div>
+          <a href="index.html">工作台</a><button id="stop">暂停</button
+          ><button id="tour">自动演示</button>
+        </nav>
+      </header>
+      <section>
+        <canvas
+          id="muse"
+          width="1600"
+          height="900"
+          aria-label="指尖秘书互动区，鼠标移动跟随，左键指向，右键接电话，双击比心"
+        ></canvas
+        ><span id="loading">载入中…</span>
+      </section>
+      <footer>
+        <div class="actions">
+          <button data-pose="stand" title="W 键">站立</button
+          ><button data-pose="sit" title="S 键">坐下</button
+          ><button data-pose="squat" title="C 键">半蹲</button
+          ><button data-pose="run" title="R 键">跑步</button
+          ><button data-pose="dance" title="D 键">跳舞</button>
+          <button data-pose="tap">指向</button
+          ><button data-pose="read">看平板</button
+          ><button data-pose="phone">接电话</button
+          ><button data-pose="peace">比耶</button
+          ><button data-pose="heart">比心</button>
+        </div>
+        <label
+          >人物大小
+          <input id="height" type="range" min="170" max="730" value="618"
+        /></label>
+      </footer>
+      <div class="options">
+        <label
+          >停留<select id="time">
+            <option value="3">3 秒坐下</option>
+            <option value="5" selected>5 秒坐下</option>
+            <option value="10">10 秒坐下</option>
+            <option value="9999999">不自动坐下</option>
+          </select></label
+        ><label
+          >语音音量<input
+            type="range"
+            id="volume"
+            min="0"
+            max="100"
+            value="64"
+          /><span id="level">64%</span></label
+        ><button id="testVoice">试音</button><button id="mute">静音</button
+        ><span id="live" role="status"></span>
+      </div>
+      <p class="note">
+        S 坐下　C 半蹲　R 跑步　D 跳舞　W 站立　Y 换装　V 试音　＋ / －
+        网页音量　Esc 暂停<br />移动鼠标恢复跟随。仅在页面内演示，语音为合成普通话。
+      </p>
+    </main>
+    <script src="cat.js"></script>
+    <script src="muse.js"></script>
+    <script src="studio.js"></script>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Muse Pointer · 网页嵌入示例</title>
+    <style>
+      body {
+        font: 18px/1.8 system-ui;
+        background: #fcf6ef;
+        color: #482733;
+        max-width: 720px;
+        padding: 5vh 7%;
+        margin: auto;
+      }
+      button,
+      a {
+        color: inherit;
+        font: inherit;
+      }
+      button {
+        padding: 8px 18px;
+        background: white;
+        border: 1px solid #d5c6be;
+        border-radius: 30px;
+        cursor: pointer;
+      }
+      h1 {
+        font:
+          italic 54px Georgia,
+          serif;
+      }
+      p {
+        max-width: 30em;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Muse Pointer</h1>
+    <p>
+      这是一张普通网页。移动鼠标，试着选中这段文字，或点击下面的按钮。人物只会跟着你，不会拦住点击。
+    </p>
+    <button id="count">点击 0 次</button>
+    <button id="switch" disabled>正在载入</button>
+    <p><a href="index.html">指尖秘书</a>　<a href="cats.html">喵喵指针</a></p>
+    <script src="muse.js"></script>
+    <script>
+      let count = 0;
+      let active = true;
+      const counter = document.getElementById("count"),
+        toggle = document.getElementById("switch");
+      counter.onclick = () => (counter.textContent = "点击 " + ++count + " 次");
+      MusePointer.mount({ size: 224 })
+        .then((widget) => {
+          toggle.disabled = false;
+          toggle.textContent = "隐藏角色";
+          toggle.onclick = () => {
+            active = !active;
+            active ? widget.resume() : widget.pause();
+            toggle.textContent = active ? "隐藏角色" : "显示角色";
+          };
+        })
+        .catch(() => (toggle.textContent = "请检查 assets 路径"));
+    </script>
+  </body>
+</html>

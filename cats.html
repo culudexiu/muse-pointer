@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>喵喵指针 · 白极熊Ai</title>
+  <link rel="stylesheet" href="cats.css" />
+  <main>
+    <header>
+      <div class="group brand"><canvas id="logo"></canvas>喵喵指针</div>
+      <nav>
+        <a
+          href="index.html"
+          style="
+            padding: 4px 8px;
+            color: inherit;
+            text-decoration: none;
+            font-size: 14px;
+          "
+          >换秘书</a
+        ><button id="play" class="active">逗猫桌面</button
+        ><button id="sheet">动作图鉴</button>
+      </nav>
+      <div class="group">
+        <button id="sound" aria-label="开启声音" title="开启声音"></button
+        ><button id="pause"></button>
+      </div>
+    </header>
+    <section id="stage" class="replace" aria-label="猫咪指针互动区">
+      <div class="badge"><i></i><span id="name"></span></div>
+      <button id="memo" aria-label="打开喵喵便签">
+        <svg viewBox="0 0 70 76">
+          <path
+            d="M9 7H61V67L56 72L51 68L46 72L41 68L36 72L31 68L26 72L21 68L16 72L9 68Z"
+            fill="#fffefb"
+            stroke="#d2bda2"
+          />
+          <path d="M21 4L49 1L51 14L23 17Z" stroke="none" fill="#f8ce83" />
+          <g
+            fill="#ed9560"
+            stroke="none"
+            transform="translate(35 38) rotate(-14)"
+          >
+            <ellipse rx="8" ry="6" cy="4" />
+            <ellipse cx="-10" cy="-3" rx="3" ry="4" />
+            <ellipse cx="-4" cy="-9" rx="3" ry="4.5" />
+            <ellipse cx="4" cy="-9" rx="3" ry="4.5" />
+            <ellipse cx="10" cy="-3" rx="3" ry="4" />
+          </g>
+          <path d="M21 56H49" stroke="#e8d7c1" /></svg
+        >喵喵.txt
+      </button>
+      <div id="letter" hidden>
+        <button aria-label="收起便签">×</button><b>饲养小抄</b>
+        <p>
+          按住毛线球，带我满桌跑。<br />轻轻来回晃，我会打呼噜。<br />晃太快的话……我会晕！
+        </p>
+        双击空白处，听我喵一声。
+      </div>
+      <canvas id="hero"></canvas><span id="now"></span
+      ><span id="tip">动动鼠标，或拖一下毛线球</span>
+      <button id="reset">
+        <svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 .6 8" /></svg
+        >回到中间
+      </button>
+    </section>
+    <section id="studio" hidden>
+      <div class="screen">
+        <canvas id="preview"></canvas><b id="clipName" class="tag"></b>
+      </div>
+      <div id="panel">
+        <div id="clips"></div>
+        <div class="row" id="transport">
+          <button id="back" aria-label="上一帧">‹</button
+          ><button id="run" aria-label="暂停动画">Ⅱ</button
+          ><button id="next" aria-label="下一帧">›</button
+          ><input
+            type="range"
+            id="scrub"
+            min="0"
+            value="0"
+            aria-label="逐帧查看"
+          /><span id="frame"></span>
+        </div>
+        <div class="bar">
+          <div id="compass"></div>
+          <div class="col">
+            <div id="rate"></div>
+            <button id="bones">显示骨架</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls">
+      <div id="skins" class="row"></div>
+      <label class="row"
+        >大小
+        <input
+          type="range"
+          id="size"
+          min="38"
+          max="184"
+          value="105"
+          aria-label="猫咪大小"
+      /></label>
+      <div class="modes">
+        <button id="asCursor" aria-pressed="true">猫咪指针</button
+        ><button id="asPet" aria-pressed="false">跟随箭头</button>
+      </div>
+    </div>
+    <div id="tricks"></div>
+    <div id="frames" hidden><div class="strip" id="strip"></div></div>
+    <div class="foot">
+      <span id="help">点下方小猫预览动作 · 也可以直接用鼠标操作</span
+      ><span><kbd>Esc</kbd> 暂停 / 继续　·　白极熊Ai</span>
+    </div>
+  </main>
+  <script src="cat.js"></script>
+  <script src="play.js"></script>
+</html>
